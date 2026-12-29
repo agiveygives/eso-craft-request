@@ -212,7 +212,7 @@ const reducer = (state = initialState, action) => {
           }
           break;
         case 'Glyph':
-          if (action.value === 'None') {
+          if (action.value === 'None' || action.value === 'common.none') {
             newState.glyphMaterials = utils.removeGlyph(newState.glyphMaterials, action.piece);
           } else {
             newState.glyphMaterials = utils.getGlyphMats(
@@ -260,7 +260,7 @@ const reducer = (state = initialState, action) => {
           );
           break;
         case 'Glyph':
-          if (action.value === 'None') {
+          if (action.value === 'None' || action.value === 'common.none') {
             newState.glyphMaterials = utils.removeGlyph(newState.glyphMaterials, action.piece);
           } else {
             newState.glyphMaterials = utils.getGlyphMats(
@@ -365,7 +365,7 @@ const reducer = (state = initialState, action) => {
           }
           break;
         case 'Glyph':
-          if (action.value === 'None') {
+          if (action.value === 'None' || action.value === 'common.none') {
             newState.glyphMaterials = utils.removeGlyph(newState.glyphMaterials, action.piece);
           } else {
             newState.glyphMaterials = utils.getGlyphMats(

@@ -337,6 +337,12 @@ const getGlyphMats = (currentStateGlyphMats, piece, level, potency, essenceRune,
   return glyphMats;
 };
 
+const removeGlyph = (glyphMaterials, piece) => ({
+  essenceRunes: glyphMaterials.essenceRunes.filter((rune) => rune.piece !== piece),
+  potencyRunes: glyphMaterials.potencyRunes.filter((rune) => rune.piece !== piece),
+  aspectRunes: glyphMaterials.aspectRunes.filter((rune) => rune.piece !== piece),
+});
+
 const addRemoveGlyphMats = (statePieces, gearLevel, stateGlyphMats, attributes, glyphOptions, action) => {
   let updatedMats = stateGlyphMats;
 
@@ -371,37 +377,13 @@ const addRemoveGlyphMats = (statePieces, gearLevel, stateGlyphMats, attributes, 
   } else {
     const removedPiece = statePieces.filter((piece) => !action.pieces.includes(piece))[0];
 
-    const essenceIndex = updatedMats.essenceRunes.findIndex((rune) => rune.piece === removedPiece);
-    updatedMats.essenceRunes.splice(essenceIndex, 1);
-
-    const potencyIndex = updatedMats.potencyRunes.findIndex((rune) => rune.piece === removedPiece);
-    updatedMats.potencyRunes.splice(potencyIndex, 1);
-
-    const aspectIndex = updatedMats.aspectRunes.findIndex((rune) => rune.piece === removedPiece);
-    updatedMats.aspectRunes.splice(aspectIndex, 1);
+    return removeGlyph(updatedMats, removedPiece);
   }
 
   return {
     essenceRunes: Array.from(updatedMats.essenceRunes),
     potencyRunes: Array.from(updatedMats.potencyRunes),
     aspectRunes: Array.from(updatedMats.aspectRunes),
-  };
-};
-
-const removeGlyph = (glyphMaterials, piece) => {
-  const essenceIndex = glyphMaterials.essenceRunes.findIndex((rune) => rune.piece === piece);
-  glyphMaterials.essenceRunes.splice(essenceIndex, 1);
-
-  const potencyIndex = glyphMaterials.potencyRunes.findIndex((rune) => rune.piece === piece);
-  glyphMaterials.potencyRunes.splice(potencyIndex, 1);
-
-  const aspectIndex = glyphMaterials.aspectRunes.findIndex((rune) => rune.piece === piece);
-  glyphMaterials.aspectRunes.splice(aspectIndex, 1);
-
-  return {
-    essenceRunes: Array.from(glyphMaterials.essenceRunes),
-    potencyRunes: Array.from(glyphMaterials.potencyRunes),
-    aspectRunes: Array.from(glyphMaterials.aspectRunes),
   };
 };
 

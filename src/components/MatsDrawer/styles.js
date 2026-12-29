@@ -12,7 +12,8 @@ const useStyles = (drawerWidth) => makeStyles((theme) => ({
       width: drawerWidth,
     },
     backgroundColor: '#2f3136',
-    minWidth: '15rem',
+    minWidth: 'min(17rem, 100vw)',
+    maxWidth: '100vw',
   },
   drawerHeader: {
     display: 'flex',
@@ -23,6 +24,24 @@ const useStyles = (drawerWidth) => makeStyles((theme) => ({
   },
   closeIcon: {
     color: '#fafafa',
+  },
+  exportButton: {
+    minHeight: 44,
+    marginLeft: 'auto',
+    marginRight: theme.spacing(1),
+    '&.Mui-focusVisible': {
+      outline: '2px solid #fafafa',
+      outlineOffset: 2,
+    },
+    '&.Mui-disabled': {
+      backgroundColor: '#40444b',
+      color: '#b9bbbe',
+    },
+  },
+  emptyList: {
+    color: '#dcddde',
+    padding: theme.spacing(3),
+    maxWidth: '16rem',
   },
   primaryText: {
     color: '#dcddde',
