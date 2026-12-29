@@ -5,6 +5,7 @@ import SwipeableDrawer from '@material-ui/core/SwipeableDrawer';
 import Divider from '@material-ui/core/Divider';
 import IconButton from '@material-ui/core/IconButton';
 import ChevronRightIcon from '@material-ui/icons/ChevronRight';
+import GetAppIcon from '@material-ui/icons/GetApp';
 import Typography from '@material-ui/core/Typography';
 import Button from '@material-ui/core/Button';
 import Table from '@material-ui/core/Table';
@@ -12,6 +13,7 @@ import TableBody from '@material-ui/core/TableBody';
 import TableCell from '@material-ui/core/TableCell';
 import TableRow from '@material-ui/core/TableRow';
 import ToggleHeader from '../ToggleHeader/ToggleHeader';
+import { english } from '../../i18n/translations';
 import useStyles from './styles';
 import propTypes from './propTypes';
 
@@ -132,20 +134,41 @@ const MatsDrawer = ({
     setTotalGlyphMats(newTotal);
   }, [glyphMats.essenceRunes, glyphMats.potencyRunes, glyphMats.aspectRunes]);
 
-  const generateMaterialSection = (sectionTitle, totalMats, display, i18n = true) => (
-    <ToggleHeader paddingTop="1rem" className={classes.section} align="left" variant="h5" title={sectionTitle}>
+  const getSection = (titleId, totals, field) => ({
+    title: intl.formatMessage({ id: titleId }),
+    rows: totals.map(({ count, [field]: id }) => ({
+      id,
+      count,
+      name: intl.messages[id] ? intl.formatMessage({ id }) : english[id] || id,
+    })),
+  });
+
+  const sections = [
+    getSection('materialsList.equipment', totalEquipementMats, 'type'),
+    getSection('common.quality', totalQualityMats, 'material'),
+    getSection('materialsList.traits', totalTraitMats, 'stone'),
+    getSection('materialsList.styles', totalStyleMats, 'stone'),
+    getSection('materialsList.glyphRunes', totalGlyphMats, 'name'),
+  ].filter(({ rows }) => rows.length);
+
+  const exportText = sections.map(({ title, rows }) => (
+    [title, ...rows.map(({ count, name }) => `${count} × ${name}`)].join('\n')
+  )).join('\n\n');
+
+  const generateMaterialSection = ({ title, rows }) => (
+    <ToggleHeader key={title} paddingTop="1rem" className={classes.section} align="left" variant="h5" title={title}>
       <Table className={classes.table} size="small">
         <TableBody>
-          {totalMats.map((Mats) => (
-            <TableRow key={Mats[display]}>
+          {rows.map(({ id, count, name }) => (
+            <TableRow key={id}>
               <TableCell align="left">
                 <Typography variant="h6" className={classes.primaryText}>
-                  {Mats.count}
+                  {count}
                 </Typography>
               </TableCell>
               <TableCell align="right">
                 <Typography variant="h6" className={classes.primaryText}>
-                  {i18n ? intl.formatMessage({ id: Mats[display] }) : Mats[display]}
+                  {name}
                 </Typography>
               </TableCell>
             </TableRow>
@@ -167,19 +190,29 @@ const MatsDrawer = ({
       onOpen={() => setDrawerOpen(true)}
     >
       <div className={classes.drawerHeader}>
-        <IconButton onClick={() => setDrawerOpen(false)}>
+        <IconButton aria-label={intl.formatMessage({ id: 'materialsList.close' })} onClick={() => setDrawerOpen(false)}>
           <ChevronRightIcon className={classes.closeIcon} />
         </IconButton>
+        <Button
+          variant="contained"
+          className={classes.exportButton}
+          startIcon={<GetAppIcon />}
+          disabled={!exportText}
+          download="eso-materials.txt"
+          href={exportText ? `data:text/plain;charset=utf-8,${encodeURIComponent(exportText)}` : undefined}
+        >
+          {intl.formatMessage({ id: 'materialsList.export' })}
+        </Button>
         <Button variant="contained" className={classes.sendToDiscord}>
           Send To Discord
         </Button>
       </div>
       <Divider />
-      {generateMaterialSection(intl.formatMessage({ id: 'materialsList.equipment' }), totalEquipementMats, 'type')}
-      {generateMaterialSection(intl.formatMessage({ id: 'common.quality' }), totalQualityMats, 'material')}
-      {generateMaterialSection(intl.formatMessage({ id: 'materialsList.traits' }), totalTraitMats, 'stone')}
-      {generateMaterialSection(intl.formatMessage({ id: 'materialsList.styles' }), totalStyleMats, 'stone')}
-      {generateMaterialSection(intl.formatMessage({ id: 'materialsList.glyphRunes' }), totalGlyphMats, 'name', false)}
+      {sections.length ? sections.map(generateMaterialSection) : (
+        <Typography className={classes.emptyList}>
+          {intl.formatMessage({ id: 'materialsList.empty' })}
+        </Typography>
+      )}
     </SwipeableDrawer>
   );
 };

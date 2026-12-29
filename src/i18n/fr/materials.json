@@ -1,6 +1,9 @@
 {
   "header.materials": "Materiaux",
 
+  "materialsList.close": "Fermer la liste des matériaux",
+  "materialsList.export": "Exporter la liste",
+  "materialsList.empty": "Choisissez votre équipement pour voir les matériaux nécessaires.",
   "materialsList.equipment": "Equipement",
   "materialsList.traits": "Traits",
   "materialsList.styles": "Styles",

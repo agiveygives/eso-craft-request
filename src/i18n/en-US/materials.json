@@ -1,6 +1,9 @@
 {
   "header.materials": "Materials",
 
+  "materialsList.close": "Close materials list",
+  "materialsList.export": "Export list",
+  "materialsList.empty": "Choose your gear to see which materials you need.",
   "materialsList.equipment": "Equipment",
   "materialsList.traits": "Traits",
   "materialsList.styles": "Styles",
